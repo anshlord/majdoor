@@ -70,12 +70,21 @@ photos.forEach((filename, index) => {
     });
   }
 
-  // load saved like state
   const savedLike = localStorage.getItem(`majdoor-like-${photoNumber}`);
   let liked = savedLike === "true";
 
+  const savedCount = localStorage.getItem(`majdoor-count-${photoNumber}`);
+  let likes = Number(savedCount) || 0;
+
   const likeButton = document.createElement("button");
-  likeButton.textContent = liked ? "♥ Liked" : "♡ Like";
+
+  function updateLikeButton() {
+    likeButton.textContent = liked
+      ? `♥ Liked · ${likes}`
+      : `♡ Like · ${likes}`;
+
+    likeButton.style.color = liked ? "#ff78b4" : "white";
+  }
 
   likeButton.style.cssText = `
     display:block;
@@ -84,22 +93,21 @@ photos.forEach((filename, index) => {
     border-radius:30px;
     border:1px solid #8d65c9;
     background:#211a32;
-    color:${liked ? "#ff78b4" : "white"};
     cursor:pointer;
     font-size:15px;
     transition:.2s;
   `;
 
+  updateLikeButton();
+
   likeButton.addEventListener("click", () => {
     liked = !liked;
+    likes += liked ? 1 : -1;
 
-    localStorage.setItem(
-      `majdoor-like-${photoNumber}`,
-      liked ? "true" : "false"
-    );
+    localStorage.setItem(`majdoor-like-${photoNumber}`, liked);
+    localStorage.setItem(`majdoor-count-${photoNumber}`, likes);
 
-    likeButton.textContent = liked ? "♥ Liked" : "♡ Like";
-    likeButton.style.color = liked ? "#ff78b4" : "white";
+    updateLikeButton();
   });
 
   card.appendChild(likeButton);
