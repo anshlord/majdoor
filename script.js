@@ -70,11 +70,13 @@ photos.forEach((filename, index) => {
     });
   }
 
-  const likeButton = document.createElement("button");
-  let liked = false;
-  let likes = 0;
+  // load saved like state
+  const savedLike = localStorage.getItem(`majdoor-like-${photoNumber}`);
+  let liked = savedLike === "true";
 
-  likeButton.textContent = "♡ Like · 0";
+  const likeButton = document.createElement("button");
+  likeButton.textContent = liked ? "♥ Liked" : "♡ Like";
+
   likeButton.style.cssText = `
     display:block;
     margin:12px auto 0;
@@ -82,7 +84,7 @@ photos.forEach((filename, index) => {
     border-radius:30px;
     border:1px solid #8d65c9;
     background:#211a32;
-    color:white;
+    color:${liked ? "#ff78b4" : "white"};
     cursor:pointer;
     font-size:15px;
     transition:.2s;
@@ -90,10 +92,13 @@ photos.forEach((filename, index) => {
 
   likeButton.addEventListener("click", () => {
     liked = !liked;
-    likes += liked ? 1 : -1;
-    likeButton.textContent = liked
-      ? `♥ Liked · ${likes}`
-      : `♡ Like · ${likes}`;
+
+    localStorage.setItem(
+      `majdoor-like-${photoNumber}`,
+      liked ? "true" : "false"
+    );
+
+    likeButton.textContent = liked ? "♥ Liked" : "♡ Like";
     likeButton.style.color = liked ? "#ff78b4" : "white";
   });
 
