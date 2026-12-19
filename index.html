@@ -1,58 +1,69 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MAJDOOR — the friends' photo gallery.">
-  <title>MAJDOOR — The Hall of Fame</title>
+  <meta name="description" content="MAJDOOR - share memories with friends.">
+  <title>MAJDOOR — Our Community</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <header class="topbar">
-    <a class="brand" href="#">MAJDOOR<span>.</span></a>
-    <span class="top-note">FRIENDS' PHOTO ARCHIVE</span>
+    <a class="brand" href="#home">MAJDOOR<span>✦</span></a>
+    <nav class="nav-links">
+      <a href="#home">⌂ Home</a>
+      <a href="#gallery">▧ Gallery</a>
+      <a href="#upload">＋ Upload</a>
+      <a href="#about">ⓘ About</a>
+    </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <p class="eyebrow">THE OFFICIAL FRIEND GROUP ARCHIVE</p>
-      <h1>The Hall of <span>Fame.</span></h1>
-      <p class="intro">Good memories. Questionable poses. Legendary moments.</p>
-      <a class="button" href="#gallery">Explore the gallery <span aria-hidden="true">↓</span></a>
+    <section class="hero" id="home">
+      <p class="eyebrow">WELCOME TO OUR COMMUNITY</p>
+      <h1>MAJDOOR</h1>
+      <p class="intro">
+        share your moments · like your favourites · be part of the community
+      </p>
+      <a class="button" href="#gallery">Explore Gallery ↓</a>
     </section>
 
     <section class="gallery-section" id="gallery">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">THE COLLECTION</p>
-          <h2>Latest uploads</h2>
+          <p class="eyebrow">OUR COLLECTION</p>
+          <h2>Community Gallery</h2>
         </div>
         <span class="count" id="photo-count">0 PHOTOS</span>
       </div>
 
-      <div class="notice">
-        <strong>Gallery coming soon</strong>
-        <p>The public gallery will appear here after photo storage is connected.</p>
-      </div>
-
-      <div class="photo-grid" id="photo-grid" aria-live="polite">
-  </div>
+      <div class="photo-grid" id="photo-grid" aria-live="polite"></div>
     </section>
 
-    <section class="upload-note">
-      <div class="upload-icon" aria-hidden="true">＋</div>
+    <section class="upload-note" id="upload">
+      <div class="upload-icon">↑</div>
       <div>
-        <h3>Got a legendary photo?</h3>
-        <p>Photo uploads will be enabled after we connect secure online storage.</p>
+        <h3>Share your moments</h3>
+        <p>Got a great photo? Soon you'll be able to share it with everyone.</p>
       </div>
       <span class="coming-soon">COMING SOON</span>
+    </section>
+
+    <section class="upload-note" id="about">
+      <div class="upload-icon">♡</div>
+      <div>
+        <h3>About MAJDOOR</h3>
+        <p>A little corner of the internet for our photos, memories and good vibes.</p>
+      </div>
     </section>
   </main>
 
   <footer>
-    <a class="brand" href="#">MAJDOOR<span>.</span></a>
-    <p>Made for the memories. Upload only photos you have permission to share.</p>
+    <a class="brand" href="#home">MAJDOOR ✦</a>
+    <p>made for memories · good vibes only</p>
   </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
